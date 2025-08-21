@@ -1,0 +1,6 @@
+<component name="ArtifactManager">
+  <artifact type="war" name="PahanaEdu">
+    <output-path>$PROJECT_DIR$/out/artifacts/PahanaEdu</output-path>
+    <root id="archive" name="PahanaEdu.war" />
+  </artifact>
+</component>

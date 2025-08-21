@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Success - Pahana Edu Book Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="auth-container">
+    <div class="auth-box">
+        <div class="auth-header">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Registration Successful!</h2>
+            <p>Your account has been created successfully</p>
+        </div>
+
+        <div class="account-info">
+            <h3>Your Account Details</h3>
+            <div class="account-number">
+                <label>Account Number:</label>
+                <span id="accountNumber"></span>
+            </div>
+            <p class="save-info">Please save your account number for future reference</p>
+        </div>
+
+        <div class="success-actions">
+            <a href="login.html" class="btn btn-auth">
+                <i class="fas fa-sign-in-alt"></i> Login Now
+            </a>
+            <a href="index.html" class="btn btn-secondary">
+                <i class="fas fa-home"></i> Go to Home
+            </a>
+        </div>
+    </div>
+
+    <div class="floating-books">
+        <div class="book-icon"><i class="fas fa-book"></i></div>
+        <div class="book-icon"><i class="fas fa-book-open"></i></div>
+        <div class="book-icon"><i class="fas fa-pen-fancy"></i></div>
+    </div>
+</div>
+
+<script>
+    // Get account number from URL parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const accountNumber = urlParams.get('account');
+
+    if (accountNumber) {
+        document.getElementById('accountNumber').textContent = accountNumber;
+    }
+
+    // Add CSS for success page
+    const successStyles = document.createElement('style');
+    successStyles.textContent = `
+        .success-icon {
+            font-size: 4rem;
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+
+        .account-info {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .account-number {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 4px;
+            border: 2px solid #28a745;
+        }
+
+        .account-number span {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #28a745;
+        }
+
+        .save-info {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-top: 0.5rem;
+        }
+
+        .success-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        @media (max-width: 576px) {
+            .success-actions {
+                flex-direction: column;
+            }
+        }
+    `;
+    document.head.appendChild(successStyles);
+</script>
+</body>
+</html>
